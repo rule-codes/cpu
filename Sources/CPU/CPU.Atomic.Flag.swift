@@ -2,7 +2,7 @@ public import Synchronization
 
 extension CPU.Atomic {
 
-    public final class Flag: @unchecked Sendable {
+    public final class Flag: Sendable {
         @usableFromInline
         let _atomic: Atomic<Bool>
 

@@ -5,12 +5,12 @@ import Testing
 enum `CPU.Atomic.Flag Tests` {}
 
 extension `CPU.Atomic.Flag Tests` {
-    @Suite struct Tests {
+    @Suite struct Test {
         @Suite struct Unit {}
     }
 }
 
-extension `CPU.Atomic.Flag Tests`.Tests.Unit {
+extension `CPU.Atomic.Flag Tests`.Test.Unit {
     @Test
     func `set defaults isSet to false until called`() {
         let flag = CPU.Atomic.Flag()

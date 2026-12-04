@@ -19,7 +19,7 @@ extension CPU.Integrity.Cyclic.Castagnoli {
                 baseAddress,
                 UInt64(data.count),
 
-                seed.rawValue
+                UInt32(seed)
             )
         )
     }
@@ -36,7 +36,7 @@ extension CPU.Integrity.Cyclic.Castagnoli {
                 baseAddress,
                 UInt64(data.count),
 
-                seed.rawValue
+                UInt32(seed)
             )
         )
     }

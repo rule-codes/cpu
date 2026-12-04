@@ -15,7 +15,7 @@
     }
 
     @Suite
-    struct `CPU Binary Serializer Tests` {
+    struct `Binary.Serializable Tests` {
         @Test
         func `Timestamp serializes its UInt64 raw value`() {
             let serialized = serializedBytes(CPU.Timestamp(0x0102_0304_0506_0708))

@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "CPU", targets: ["CPU"]),
-
-        .library(name: "CPU Foundation Integration", targets: ["CPU Foundation Integration"]),
-        .library(name: "CPU Test Support", targets: ["CPU Test Support"]),
+        .library(name: "CPU", targets: ["CPU"])
     ],
     traits: [
         .trait(name: "BinarySerializer", description: "BinarySerializer integration")
@@ -36,16 +33,6 @@ let package = Package(
 
     ],
     targets: [
-        .testTarget(
-            name: "Decision CPU Binary Serializer Tests",
-            dependencies: [
-                .target(name: "CPU"),
-                .product(name: "Binary", package: "binary"),
-                .product(name: "Byte", package: "byte"),
-            ],
-            path: "Tests/Decision CPU Binary Serializer Tests"
-        ),
-
         .target(
             name: "CPU",
             dependencies: [
@@ -63,27 +50,12 @@ let package = Package(
             path: "Sources/CPU Shims",
             publicHeadersPath: "include"
         ),
-
-        .target(
-            name: "CPU Foundation Integration",
-            dependencies: [
-                .target(name: "CPU")
-            ],
-            path: "Sources/CPU Foundation Integration"
-        ),
-        .target(
-            name: "CPU Test Support",
-            dependencies: [
-                .target(name: "CPU")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "CPU Tests",
             dependencies: [
                 .target(name: "CPU"),
-                .target(name: "CPU Test Support"),
-                .target(name: "CPU Foundation Integration"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Byte", package: "byte"),
             ],
             path: "Tests/CPU Tests"
         ),
