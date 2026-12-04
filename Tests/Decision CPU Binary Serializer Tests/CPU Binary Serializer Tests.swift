@@ -1,7 +1,6 @@
 #if BinarySerializer
     import Binary
     import Byte
-    import enum Binary.Binary
     import enum CPU.CPU
     import Testing
 
