@@ -17,7 +17,7 @@ struct `CPU.Timestamp Tests` {
 
     @Test
     func `read can be called repeatedly`() {
-        (0..<1000).forEach { _ in
+        for _ in 0..<1000 {
             let _ = CPU.Timestamp.read()
         }
     }
@@ -28,7 +28,7 @@ struct `CPU.Timestamp Tests` {
         let first = CPU.Timestamp.read()
 
         var sum: UInt64 = 0
-        (UInt64(0)..<10000).forEach { i in
+        for i in UInt64(0)..<10000 {
             sum &+= i
         }
         _ = sum
@@ -47,10 +47,10 @@ struct `CPU.Timestamp Tests` {
         let iterations = 100
 
         await withTaskGroup(of: CPU.Timestamp.self) { group in
-            (0..<taskCount).forEach { _ in
+            for _ in 0..<taskCount {
                 group.addTask {
                     var lastValue: CPU.Timestamp = 0
-                    (0..<iterations).forEach { _ in
+                    for _ in 0..<iterations {
                         lastValue = CPU.Timestamp.read()
                     }
                     return lastValue
