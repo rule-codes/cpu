@@ -1,8 +1,0 @@
-description: "Portable wrappers over CPU-specific instructions like atomics, cache padding, and hardware CRC-32C for Swift."
-topics:
-  - primitives
-  - cpu
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
