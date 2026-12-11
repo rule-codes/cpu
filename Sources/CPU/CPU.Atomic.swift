@@ -8,6 +8,8 @@ extension CPU {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt8>,
         ordering: Load.Ordering
@@ -25,6 +27,8 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt32>,
         ordering: Load.Ordering
@@ -42,6 +46,8 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt64>,
         ordering: Load.Ordering
@@ -59,6 +65,8 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt8>,
         _ value: UInt8,
@@ -77,6 +85,8 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt32>,
         _ value: UInt32,
@@ -95,6 +105,8 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt64>,
         _ value: UInt64,

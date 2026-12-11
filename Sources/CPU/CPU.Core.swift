@@ -3,7 +3,6 @@ public import Tagged
 
 extension CPU {
 
-    /// A physical core, which runs one or more ``CPU/Logical`` processors.
     public enum Core {}
 }
 

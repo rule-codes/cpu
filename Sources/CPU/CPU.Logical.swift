@@ -4,10 +4,6 @@ public import Tagged
 
 extension CPU {
 
-    /// A logical processor: one hardware thread the operating system schedules.
-    ///
-    /// With simultaneous multithreading a core runs more than one logical processor,
-    /// so the logical count can exceed ``CPU/Core`` count.
     public enum Logical {}
 }
 

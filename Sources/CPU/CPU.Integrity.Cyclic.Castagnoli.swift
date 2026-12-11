@@ -9,6 +9,8 @@ extension CPU.Integrity.Cyclic.Castagnoli {
 
     @unsafe
     @inline(always)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the checksum is computed over raw bytes at an address; a `RawSpan` form needs its direct users repaired with it.
     public static func compute(
         _ data: UnsafeRawBufferPointer,
         seed: CPU.Integrity.Cyclic.Checksum = 0
