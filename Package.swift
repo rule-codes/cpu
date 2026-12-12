@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "CPU", targets: ["CPU"])
+        .library(name: "CPU", targets: ["CPU"]),
+        .library(name: "CPU Binary Serializer", targets: ["CPU Binary Serializer"]),
     ],
     traits: [
         .trait(name: "BinarySerializer", description: "BinarySerializer integration")
@@ -36,14 +37,20 @@ let package = Package(
         .target(
             name: "CPU",
             dependencies: [
-                .product(name: "Binary", package: "binary"),
-
                 .target(name: "CPU Shims"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/CPU"
+        ),
+        .target(
+            name: "CPU Binary Serializer",
+            dependencies: [
+                .target(name: "CPU"),
+                .product(name: "Binary", package: "binary"),
+            ],
+            path: "Sources/CPU Binary Serializer"
         ),
         .target(
             name: "CPU Shims",
@@ -53,11 +60,18 @@ let package = Package(
         .testTarget(
             name: "CPU Tests",
             dependencies: [
-                .target(name: "CPU"),
+                .target(name: "CPU")
+            ],
+            path: "Tests/CPU Tests"
+        ),
+        .testTarget(
+            name: "CPU Binary Serializer Tests",
+            dependencies: [
+                .target(name: "CPU Binary Serializer"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
             ],
-            path: "Tests/CPU Tests"
+            path: "Tests/CPU Binary Serializer Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
