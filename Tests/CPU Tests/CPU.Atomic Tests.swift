@@ -113,6 +113,25 @@ extension `CPU.Atomic Tests` {
     }
 
     @Suite
+    struct `UInt16 Tests` {
+        @Test
+        func `load acquiring`() {
+            var value: UInt16 = 0xBEEF
+            let loaded = unsafe CPU.Atomic.load(&value, ordering: .acquiring)
+            #expect(loaded == 0xBEEF)
+        }
+
+        @Test
+        func `store releasing then load relaxed`() {
+            var value: UInt16 = 0
+            unsafe CPU.Atomic.store(&value, UInt16.max, ordering: .releasing)
+            unsafe #expect(CPU.Atomic.load(&value, ordering: .relaxed) == UInt16.max)
+            unsafe CPU.Atomic.store(&value, 7, ordering: .relaxed)
+            unsafe #expect(CPU.Atomic.load(&value, ordering: .relaxed) == 7)
+        }
+    }
+
+    @Suite
     struct `UInt32 Tests` {
         @Test
         func `load relaxed`() {
