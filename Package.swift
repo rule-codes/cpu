@@ -12,22 +12,9 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "CPU", targets: ["CPU"]),
-        .library(name: "CPU Binary Serializer", targets: ["CPU Binary Serializer"]),
-    ],
-    traits: [
-        .trait(name: "BinarySerializer", description: "BinarySerializer integration")
-
+        .library(name: "CPU", targets: ["CPU"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-
-        .package(
-            url: "https://github.com/rule-codes/binary",
-            branch: "main",
-            traits: [.trait(name: "Serializer", condition: .when(traits: ["BinarySerializer"]))]
-        ),
-
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
@@ -45,14 +32,6 @@ let package = Package(
             path: "Sources/CPU"
         ),
         .target(
-            name: "CPU Binary Serializer",
-            dependencies: [
-                .target(name: "CPU"),
-                .product(name: "Binary", package: "binary"),
-            ],
-            path: "Sources/CPU Binary Serializer"
-        ),
-        .target(
             name: "CPU Shims",
             path: "Sources/CPU Shims",
             publicHeadersPath: "include"
@@ -63,15 +42,6 @@ let package = Package(
                 .target(name: "CPU")
             ],
             path: "Tests/CPU Tests"
-        ),
-        .testTarget(
-            name: "CPU Binary Serializer Tests",
-            dependencies: [
-                .target(name: "CPU Binary Serializer"),
-                .product(name: "Binary", package: "binary"),
-                .product(name: "Byte", package: "byte"),
-            ],
-            path: "Tests/CPU Binary Serializer Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
