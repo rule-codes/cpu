@@ -40,3 +40,15 @@ extension CPU.Cache.Padded where T: ~Copyable {
         }
     }
 }
+
+extension CPU.Cache.Padded where T: ~Copyable {
+
+    @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    public func withUnsafeMutablePointer<R: ~Copyable, E: Swift.Error>(
+        _ body: (UnsafeMutablePointer<T>) throws(E) -> R
+    ) throws(E) -> R {
+        try unsafe body(_storage)
+    }
+}
