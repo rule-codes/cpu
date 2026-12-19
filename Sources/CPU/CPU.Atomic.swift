@@ -8,8 +8,7 @@ extension CPU {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt8>,
         ordering: Load.Ordering
@@ -27,8 +26,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt16>,
         ordering: Load.Ordering
@@ -46,8 +44,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt32>,
         ordering: Load.Ordering
@@ -65,8 +62,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt64>,
         ordering: Load.Ordering
@@ -84,8 +80,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt8>,
         _ value: UInt8,
@@ -104,8 +99,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt16>,
         _ value: UInt16,
@@ -124,8 +118,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt32>,
         _ value: UInt32,
@@ -144,8 +137,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt64>,
         _ value: UInt64,
@@ -164,8 +156,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt8>,
         _ value: UInt8,
@@ -190,8 +181,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt16>,
         _ value: UInt16,
@@ -216,8 +206,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt32>,
         _ value: UInt32,
@@ -242,8 +231,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt64>,
         _ value: UInt64,
@@ -268,8 +256,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt8>,
         expected: UInt8,
@@ -311,8 +298,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt16>,
         expected: UInt16,
@@ -354,8 +340,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt32>,
         expected: UInt32,
@@ -397,8 +382,7 @@ extension CPU.Atomic {
 extension CPU.Atomic {
 
     @inline(always)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt64>,
         expected: UInt64,

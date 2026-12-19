@@ -44,11 +44,14 @@ extension CPU.Cache.Padded where T: ~Copyable {
 extension CPU.Cache.Padded where T: ~Copyable {
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: an atomic operation acts on the memory a pointer names; a span has no address that an atomic may use.
+    @unsafe
     public func withUnsafeMutablePointer<R: ~Copyable, E: Swift.Error>(
         _ body: (UnsafeMutablePointer<T>) throws(E) -> R
     ) throws(E) -> R {
         try unsafe body(_storage)
     }
 }
+
+// SAFETY: a padded value is noncopyable and the only owner of its allocation, which holds one `T` and nothing else;
+// the pointer is let and nothing outside the value points into the allocation, so whoever holds it has the `T` alone.
+extension CPU.Cache.Padded: @unchecked Swift.Sendable where T: ~Copyable & Swift.Sendable {}
