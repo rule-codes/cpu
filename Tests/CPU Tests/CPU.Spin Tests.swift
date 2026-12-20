@@ -22,7 +22,7 @@ struct `CPU.Spin Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `hint from concurrent tasks`() async {
 
         let iterations = 100
