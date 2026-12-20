@@ -1,4 +1,4 @@
-public import CPU_Shims
+internal import CPU_Shims
 
 extension CPU {
 
@@ -7,7 +7,6 @@ extension CPU {
 
 extension CPU.Spin {
 
-    @inline(always)
     public static func hint() {
         swift_cpu_spin_hint_v1()
     }

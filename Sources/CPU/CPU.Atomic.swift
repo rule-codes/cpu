@@ -1,4 +1,4 @@
-public import CPU_Shims
+internal import CPU_Shims
 
 extension CPU {
 
@@ -7,7 +7,6 @@ extension CPU {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt8>,
@@ -25,7 +24,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt16>,
@@ -43,7 +41,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt32>,
@@ -61,7 +58,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func load(
         _ pointer: UnsafeMutablePointer<UInt64>,
@@ -79,7 +75,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt8>,
@@ -98,7 +93,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt16>,
@@ -117,7 +111,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt32>,
@@ -136,7 +129,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func store(
         _ pointer: UnsafeMutablePointer<UInt64>,
@@ -155,7 +147,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt8>,
@@ -180,7 +171,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt16>,
@@ -205,7 +195,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt32>,
@@ -230,7 +219,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt64>,
@@ -255,7 +243,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt8>,
@@ -297,7 +284,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt16>,
@@ -339,7 +325,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt32>,
@@ -381,7 +366,6 @@ extension CPU.Atomic {
 
 extension CPU.Atomic {
 
-    @inline(always)
     @unsafe
     public static func exchange(
         _ pointer: UnsafeMutablePointer<UInt64>,

@@ -1,4 +1,4 @@
-public import CPU_Shims
+internal import CPU_Shims
 
 extension CPU.Barrier {
 
@@ -10,7 +10,6 @@ extension CPU.Barrier {
 
 extension CPU.Barrier.Compiler {
 
-    @inline(always)
     public func callAsFunction() {
         swift_cpu_barrier_compiler_v1()
     }

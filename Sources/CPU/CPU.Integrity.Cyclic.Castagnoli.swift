@@ -1,4 +1,4 @@
-public import CPU_Shims
+internal import CPU_Shims
 
 extension CPU.Integrity.Cyclic {
 
@@ -8,7 +8,6 @@ extension CPU.Integrity.Cyclic {
 extension CPU.Integrity.Cyclic.Castagnoli {
 
     @unsafe
-    @inline(always)
     public static func compute(
         _ data: UnsafeRawBufferPointer,
         seed: CPU.Integrity.Cyclic.Checksum = 0

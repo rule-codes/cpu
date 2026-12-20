@@ -1,4 +1,4 @@
-public import CPU_Shims
+internal import CPU_Shims
 
 extension CPU.Timestamp {
 
@@ -10,7 +10,6 @@ extension CPU.Timestamp {
 
 extension CPU.Timestamp.Read {
 
-    @inline(always)
     public func callAsFunction() -> CPU.Timestamp {
         .init(swift_cpu_timestamp_read_v1())
     }
