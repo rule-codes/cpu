@@ -2,5 +2,6 @@ module CPU_Shims {
     header "shim.h"
     header "barrier.h"
     header "atomic.h"
+    header "secret.h"
     export *
 }
