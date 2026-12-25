@@ -11,6 +11,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/cpu", branch: "main")`
 - `.product(name: "CPU", package: "cpu")`
 
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `CPU` (library)
@@ -57,6 +61,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `CPU.NUMA.Node` (struct)
 - `CPU.NUMA.Node.ID` (typealias)
 - `CPU.NUMA.State` (enum)
+- `CPU.Secret` (enum)
 - `CPU.Spin` (enum)
 - `CPU.Timestamp` (struct)
 - `CPU.Timestamp.Read` (struct)
