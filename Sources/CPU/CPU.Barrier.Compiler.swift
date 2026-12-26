@@ -14,3 +14,6 @@ extension CPU.Barrier.Compiler {
         swift_cpu_barrier_compiler_v1()
     }
 }
+
+extension CPU.Barrier.Compiler: Swift.Equatable {}
+extension CPU.Barrier.Compiler: Swift.Hashable {}

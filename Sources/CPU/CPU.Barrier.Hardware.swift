@@ -22,3 +22,6 @@ extension CPU.Barrier.Hardware {
         swift_cpu_barrier_store_v1()
     }
 }
+
+extension CPU.Barrier.Hardware: Swift.Equatable {}
+extension CPU.Barrier.Hardware: Swift.Hashable {}

@@ -14,3 +14,6 @@ extension CPU.Timestamp.Read {
         .init(swift_cpu_timestamp_read_v1())
     }
 }
+
+extension CPU.Timestamp.Read: Swift.Equatable {}
+extension CPU.Timestamp.Read: Swift.Hashable {}

@@ -9,3 +9,5 @@ extension CPU.NUMA {
         case nonUniform(nodes: [Node])
     }
 }
+
+extension CPU.NUMA.State: Swift.Hashable {}

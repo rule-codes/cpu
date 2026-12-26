@@ -20,3 +20,5 @@ extension CPU.NUMA.Node {
 
     public typealias ID = Tagged<CPU.NUMA.Node, Ordinal>
 }
+
+extension CPU.NUMA.Node: Swift.Hashable {}

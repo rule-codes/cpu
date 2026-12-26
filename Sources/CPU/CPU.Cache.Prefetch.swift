@@ -20,3 +20,6 @@ extension CPU.Cache.Prefetch {
         unsafe swift_cpu_cache_prefetch_write_v1(pointer)
     }
 }
+
+extension CPU.Cache.Prefetch: Swift.Equatable {}
+extension CPU.Cache.Prefetch: Swift.Hashable {}
