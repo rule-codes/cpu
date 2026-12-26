@@ -2,7 +2,7 @@ public import CPU_Shims
 
 extension CPU {
 
-    @frozen public enum Secret {}
+    public enum Secret {}
 }
 
 extension CPU.Secret {
