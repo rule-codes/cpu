@@ -57,4 +57,11 @@ extension `CPU.Integrity.Cyclic.Castagnoli Tests`.Test.`Edge Case` {
 
         #expect(combinedSoftware == chained)
     }
+
+    @Test
+    func `a buffer without memory leaves the seed as it is`() {
+        let empty = unsafe UnsafeRawBufferPointer(start: nil, count: 0)
+        #expect(unsafe CPU.Integrity.Cyclic.Castagnoli.compute(empty, seed: 0xE306_9283) == 0xE306_9283)
+        #expect(unsafe CPU.Integrity.Cyclic.Castagnoli.software(empty, seed: 0xE306_9283) == 0xE306_9283)
+    }
 }

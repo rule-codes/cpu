@@ -22,4 +22,10 @@ extension `CPU.Secret Tests`.Unit {
         CPU.Secret.mark([UInt8]().span.bytes)
         #expect(key == [1, 2, 3])
     }
+
+    @Test(arguments: [0, 1, UInt128(1) << 64, UInt128(1) << 127, UInt128.max])
+    func `marking or releasing a word wider than a register keeps its high half`(word: UInt128) {
+        #expect(CPU.Secret.mark(word) == word)
+        #expect(CPU.Secret.release(word) == word)
+    }
 }

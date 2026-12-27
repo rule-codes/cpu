@@ -62,3 +62,69 @@ extension `CPU.Barrier Tests` {
         }
     }
 }
+
+extension `CPU.Barrier Tests` {
+    final class Shared: Sendable {
+        let first = CPU.Cache.Padded<UInt64>(0)
+        let second = CPU.Cache.Padded<UInt64>(0)
+    }
+
+    static func load(_ cell: borrowing CPU.Cache.Padded<UInt64>) -> UInt64 {
+        unsafe cell.withUnsafeMutablePointer { unsafe CPU.Atomic.load($0, ordering: .relaxed) }
+    }
+
+    static func store(_ cell: borrowing CPU.Cache.Padded<UInt64>, _ value: UInt64) {
+        unsafe cell.withUnsafeMutablePointer { unsafe CPU.Atomic.store($0, value, ordering: .relaxed) }
+    }
+
+    static func rounds(
+        _ count: UInt64,
+        storing own: borrowing CPU.Cache.Padded<UInt64>,
+        reading other: borrowing CPU.Cache.Padded<UInt64>
+    ) -> [UInt64] {
+        (0...count).map { round in
+            store(own, round)
+            CPU.Barrier.hardware.full()
+            return load(other)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `after a full barrier on both sides, one of two threads sees the store of the other`() async {
+        let count: UInt64 = 50_000
+        var missed = 0
+        for _ in 0..<40 {
+            let shared = Shared()
+            async let elsewhere = Self.rounds(count, storing: shared.second, reading: shared.first)
+            let here = Self.rounds(count, storing: shared.first, reading: shared.second)
+            let there = await elsewhere
+
+            missed += (1...count).count { round in
+                let next = here[Int(round)] + 1
+                return next <= count && there[Int(next)] < round
+            }
+        }
+        #expect(missed == 0)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a value stored before a store barrier is seen after a load barrier`() async {
+        let shared = Shared()
+        let count: UInt64 = 200_000
+        async let written: Void = {
+            for round in 1...count {
+                Self.store(shared.first, round)
+                CPU.Barrier.hardware.store()
+                Self.store(shared.second, round)
+            }
+        }()
+        let stale = (1...count).count { _ in
+            let published = Self.load(shared.second)
+            CPU.Barrier.hardware.load()
+            return Self.load(shared.first) < published
+        }
+        await written
+        #expect(stale == 0)
+        #expect(Self.load(shared.first) == count)
+    }
+}

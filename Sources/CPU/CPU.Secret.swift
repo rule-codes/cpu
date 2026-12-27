@@ -10,13 +10,21 @@ extension CPU.Secret {
     @inlinable
     @inline(always)
     public static func mark<Word: FixedWidthInteger & UnsignedInteger>(_ word: Word) -> Word {
-        Word(truncatingIfNeeded: swift_cpu_secret_mark_word_v1(UInt64(truncatingIfNeeded: word)))
+        var marked: Word = 0
+        for shift in stride(from: 0, to: Word.bitWidth, by: 64) {
+            marked |= Word(truncatingIfNeeded: swift_cpu_secret_mark_word_v1(UInt64(truncatingIfNeeded: word >> shift))) << shift
+        }
+        return marked
     }
 
     @inlinable
     @inline(always)
     public static func release<Word: FixedWidthInteger & UnsignedInteger>(_ word: Word) -> Word {
-        Word(truncatingIfNeeded: swift_cpu_secret_release_word_v1(UInt64(truncatingIfNeeded: word)))
+        var released: Word = 0
+        for shift in stride(from: 0, to: Word.bitWidth, by: 64) {
+            released |= Word(truncatingIfNeeded: swift_cpu_secret_release_word_v1(UInt64(truncatingIfNeeded: word >> shift))) << shift
+        }
+        return released
     }
 
     @inlinable

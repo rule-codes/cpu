@@ -1,0 +1,275 @@
+[
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift load unseen",
+    "digest": "b18bfd927c09a253",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift load unseen",
+    "digest": "3cfa00cba206edc9",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift load unseen",
+    "digest": "eef32edade06642c",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift load unseen",
+    "digest": "6308e04f8afec07f",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift store unseen",
+    "digest": "13942d3adbaaf8f1",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift store unseen",
+    "digest": "a463af461a3ce857",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift store unseen",
+    "digest": "a1eb42f401135226",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift store unseen",
+    "digest": "654861bc4c2b7d82",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "0641adeb6be6a588",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "494a342a9281482c",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "6686740569bccec0",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "a39dd9d004debfa7",
+    "claim": "safe",
+    "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "967a5d6fe7a9e301",
+    "claim": "safe",
+    "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "4dd8a1336a32cc9b",
+    "claim": "safe",
+    "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "d2876c41af0e3440",
+    "claim": "safe",
+    "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
+    "digest": "643c714d0fe2f95c",
+    "claim": "safe",
+    "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Compiler.swift callAsFunction unseen",
+    "digest": "849fa7c2b5a6d9cf-84190fe7977c7a3d",
+    "claim": "safe",
+    "reason": "It takes nothing and is an empty assembly statement that emits no instruction.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Hardware.swift full unseen",
+    "digest": "dfc17a981a8a637d-02f7cb4e58a976e1",
+    "claim": "safe",
+    "reason": "It takes nothing and is one fence instruction, which every program may execute and which cannot fault.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Hardware.swift load unseen",
+    "digest": "8fce3481107a866e-02f7cb4e58a976e1",
+    "claim": "safe",
+    "reason": "It takes nothing and is one fence instruction, which every program may execute and which cannot fault.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Hardware.swift store unseen",
+    "digest": "c8215887afdcda2b-02f7cb4e58a976e1",
+    "claim": "safe",
+    "reason": "It takes nothing and is one fence instruction, which every program may execute and which cannot fault.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Cache.Padded.swift init unseen",
+    "digest": "777cc7466e86c794-3068d00b4ac018bc",
+    "claim": "safe",
+    "reason": "`Swift.max(MemoryLayout<T>.stride, 128)` is at least 128, and the alignment is the constant 128, a power of two. Only a lack of memory stops it.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Cache.Padded.swift init unseen",
+    "digest": "090e1a692f2a54f6-3068d00b4ac018bc",
+    "claim": "safe",
+    "reason": "`raw` is new, holds nothing, and has room for one T by `Swift.max(MemoryLayout<T>.stride, 128)`; its alignment of 128 is above the 16 that Swift gives a type at most.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Cache.Prefetch.swift read unseen",
+    "digest": "9b66b3739cf798f3-98ba473955f5a699",
+    "claim": "safe",
+    "reason": "A prefetch is a hint: the processor drops it for an address it cannot read, so `pointer` may be any address.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Cache.Prefetch.swift write unseen",
+    "digest": "ae06db1d60436cbe-98ba473955f5a699",
+    "claim": "safe",
+    "reason": "A prefetch is a hint: the processor drops it for an address it cannot read, so `pointer` may be any address.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Integrity.Cyclic.Castagnoli.swift compute unseen",
+    "digest": "cc66a1a2c85c6b90-4d8bf3a1704fcfac",
+    "claim": "safe",
+    "reason": "`baseAddress` and `data.count` come from one buffer, after the guard let the buffer without memory return. The C function reads exactly that many bytes, and its table has an entry for each of the 256 indexes that `& 0xFF` gives.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Integrity.Cyclic.Castagnoli.swift software unseen",
+    "digest": "808131866885b650-4d8bf3a1704fcfac",
+    "claim": "safe",
+    "reason": "`baseAddress` and `data.count` come from one buffer, after the guard let the buffer without memory return. The C function reads exactly that many bytes, and its table has an entry for each of the 256 indexes that `& 0xFF` gives.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift mark unseen",
+    "digest": "8c19d3dd709a6abf-30b15619c311c9f9",
+    "claim": "safe",
+    "reason": "It takes every 64-bit value and gives it back: an assembly statement that emits no instruction on a value in a register.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift release unseen",
+    "digest": "7d971753540108f5-30b15619c311c9f9",
+    "claim": "safe",
+    "reason": "It takes every 64-bit value and gives it back: an assembly statement that emits no instruction on a value in a register.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift mark unseen",
+    "digest": "9080137481ac873b",
+    "claim": "safe",
+    "reason": "It takes the address `start` of the span and reads no byte behind it: an assembly statement that emits no instruction.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift release unseen",
+    "digest": "7ddbffa6b87ca332",
+    "claim": "safe",
+    "reason": "It takes the address `start` of the span and reads no byte behind it: an assembly statement that emits no instruction.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Spin.swift hint unseen",
+    "digest": "15e1f6751b1d8a91",
+    "claim": "safe",
+    "reason": "It takes nothing and is one pause or yield instruction, which cannot fault.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Timestamp.Read.swift callAsFunction unseen",
+    "digest": "9d1cf00e349c6a86-7b546c94c1965ecb",
+    "claim": "safe",
+    "reason": "It takes nothing and reads the counter of the processor, which the systems this package is for leave readable to every program.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Compiler.swift CPU.Barrier.Compiler.callAsFunction call",
+    "digest": "cbec8338d007d0d3",
+    "claim": "unnoticeable",
+    "reason": "The statement emits no instruction: it only keeps the compiler from moving memory operations over it when it compiles, and the check takes the call away when the program runs, so the compiled code and every result are the same.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Hardware.swift CPU.Barrier.Hardware.load call",
+    "digest": "c02ff770c434cc40",
+    "claim": "unnoticeable",
+    "reason": "On x86-64, where this check runs, the processor never moves a load over a load, so no result of an ordinary load changes, only speed. The test that reads after a load barrier what was stored before a store barrier holds the promise on arm64.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Barrier.Hardware.swift CPU.Barrier.Hardware.store call",
+    "digest": "93b1b0fbf0d656ab",
+    "claim": "unnoticeable",
+    "reason": "On x86-64, where this check runs, the processor never moves an ordinary store over a store, so no result changes, only speed. The test that reads after a load barrier what was stored before a store barrier holds the promise on arm64.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift CPU.Secret.mark call",
+    "digest": "c851a6e4189062cb",
+    "claim": "unnoticeable",
+    "reason": "The statement emits no instruction and changes no byte: it leaves a record in the compiled code for the check of secrets, which is there whether or not the call is reached.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift CPU.Secret.release call",
+    "digest": "29cfd2247b8e9b1b",
+    "claim": "unnoticeable",
+    "reason": "The statement emits no instruction and changes no byte: it leaves a record in the compiled code for the check of secrets, which is there whether or not the call is reached.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Spin.swift CPU.Spin.hint call",
+    "digest": "3988e72f1ffa511f",
+    "claim": "unnoticeable",
+    "reason": "The hint has no result: it only changes how fast and at what power the loop around it spins.",
+    "writer": 9988
+  },
+  {
+    "place": "Sources/CPU/CPU.Cache.Padded.swift CPU.Cache.Padded unchecked Sendable",
+    "digest": "c265686030d3f5c3",
+    "claim": "owned",
+    "writer": 9988,
+    "reason": "The value is noncopyable and the only owner of its allocation, and the pointer in it is a `let`; T is Sendable, so sharing the value shares a T and nothing else. `sending` does not do: thread keeps one in a class that several threads share. An actor or a lock would put a wait before the atomic that it holds; an atomic holds no T. Swift cannot align an inline T to 128 bytes, so the pointer cannot go."
+  }
+]
