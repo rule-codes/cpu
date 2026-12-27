@@ -67,6 +67,17 @@ extension `CPU.Barrier Tests` {
     final class Shared: Sendable {
         let first = CPU.Cache.Padded<UInt64>(0)
         let second = CPU.Cache.Padded<UInt64>(0)
+        let firstArrived = CPU.Cache.Padded<UInt64>(0)
+        let secondArrived = CPU.Cache.Padded<UInt64>(0)
+    }
+
+    static func meet(arriving own: borrowing CPU.Cache.Padded<UInt64>, awaiting other: borrowing CPU.Cache.Padded<UInt64>) {
+        store(own, 1)
+        var spins = 0
+        while load(other) == 0 && spins < 1_000_000 {
+            CPU.Spin.hint()
+            spins += 1
+        }
     }
 
     static func load(_ cell: borrowing CPU.Cache.Padded<UInt64>) -> UInt64 {
@@ -95,7 +106,11 @@ extension `CPU.Barrier Tests` {
         var missed = 0
         for _ in 0..<40 {
             let shared = Shared()
-            async let elsewhere = Self.rounds(count, storing: shared.second, reading: shared.first)
+            async let elsewhere = {
+                Self.meet(arriving: shared.secondArrived, awaiting: shared.firstArrived)
+                return Self.rounds(count, storing: shared.second, reading: shared.first)
+            }()
+            Self.meet(arriving: shared.firstArrived, awaiting: shared.secondArrived)
             let here = Self.rounds(count, storing: shared.first, reading: shared.second)
             let there = await elsewhere
 

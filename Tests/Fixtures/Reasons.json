@@ -271,5 +271,47 @@
     "claim": "owned",
     "writer": 9988,
     "reason": "The value is noncopyable and the only owner of its allocation, and the pointer in it is a `let`; T is Sendable, so sharing the value shares a T and nothing else. `sending` does not do: thread keeps one in a class that several threads share. An actor or a lock would put a wait before the atomic that it holds; an atomic holds no T. Swift cannot align an inline T to 128 bytes, so the pointer cannot go."
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.Buffer.swift init precondition",
+    "digest": "9794ac87469e06a2",
+    "claim": "safe",
+    "reason": "The count is `elements.count` of the `[Element]` that `init` takes: a count of an array is never negative, and an array with that many elements of the same type is already in memory, so their size is not too large. Only a lack of memory stops it.",
+    "writer": 11105
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.Buffer.swift init unseen",
+    "digest": "cd158b0e1cef668b",
+    "claim": "safe",
+    "reason": "`storage` was allocated on the line above with room for `elements.count` elements, so `initialize(from: elements)` has room for every element of the array, an empty one included.",
+    "writer": 11105
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.wipe.swift zero unseen",
+    "digest": "017a730bd55a613c-911bd6d4860c67e7",
+    "claim": "safe",
+    "reason": "`start` and `buffer.count` come from one buffer, after the test that it has memory. The C function writes exactly that many zero bytes from `start`; every caller hands over the buffer of memory it holds for writing.",
+    "writer": 11105
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.Buffer.swift CPU.Secret.Buffer nonisolated(unsafe)",
+    "digest": "842c9fb74f89ea33",
+    "claim": "immutable",
+    "reason": "`init` fills the buffer and nothing writes it again until `deinit`, which runs once no other reference is left; `elements` gives a copy. `sending` does not do: the holder of a key is shared. An actor or a lock would put a wait or a lock before reads of memory nothing writes. A `let [Element]` needs no opt-out but cannot be wiped, since a `final` `Sendable` class may only write its memory through a pointer.",
+    "writer": 11105
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.Held.swift CPU.Secret.Held nonisolated(unsafe)",
+    "digest": "97f5adfb84082f73",
+    "claim": "immutable",
+    "reason": "`init` writes `storage` and nothing writes it again until `deinit`, which runs once no other reference is left; `value` gives a copy. `sending` does not do: the holder of a key is shared. An actor or a lock would put a wait or a lock before reads of a value nothing writes. A `let` needs no opt-out but cannot be wiped when the key ends.",
+    "writer": 11105
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.Buffer.swift CPU.Secret.Buffer.deinit call",
+    "digest": "112376184d08598e",
+    "claim": "unnoticeable",
+    "reason": "Without the wipe every result is the same: it changes only the bytes of memory that is freed on the next line, which no program may read. `wiping bytes leaves zeros` holds what the wipe itself does.",
+    "writer": 11105
   }
 ]
