@@ -1,4 +1,6 @@
 #include "include/shim.h"
+#include "include/wipe.h"
+#include "include/barrier.h"
 
 #if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
     #define SWIFT_CPU_X86 1
@@ -16,6 +18,14 @@
         #include <x86intrin.h>
     #endif
 #endif
+
+void swift_cpu_secret_wipe_v1(void* bytes, unsigned long long count) {
+    volatile unsigned char* cursor = (volatile unsigned char*)bytes;
+    while (count--) {
+        *cursor++ = 0;
+    }
+    swift_cpu_barrier_compiler_v1();
+}
 
 unsigned long long swift_cpu_timestamp_read_v1(void) {
 #if SWIFT_CPU_X86

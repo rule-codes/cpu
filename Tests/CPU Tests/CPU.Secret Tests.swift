@@ -1,6 +1,12 @@
 import CPU
 import Testing
 
+#if canImport(Darwin)
+    import Darwin
+#elseif canImport(Glibc)
+    import Glibc
+#endif
+
 @Suite
 struct `CPU.Secret Tests` {
     @Suite struct Unit {}
@@ -28,4 +34,51 @@ extension `CPU.Secret Tests`.Unit {
         #expect(CPU.Secret.mark(word) == word)
         #expect(CPU.Secret.release(word) == word)
     }
+}
+
+extension `CPU.Secret Tests`.Unit {
+    @Test
+    func `wiping bytes leaves zeros`() {
+        var key: [UInt8] = [1, 2, 3, 4]
+        var span = key.mutableSpan
+        var bytes = span.mutableBytes
+        CPU.Secret.wipe(&bytes)
+        #expect(key == [0, 0, 0, 0])
+    }
+
+    @Test
+    func `wiping a value or an array leaves zeros`() {
+        var word = UInt64.max
+        CPU.Secret.wipe(&word)
+        #expect(word == 0)
+        var words: [UInt32] = [1, 2]
+        CPU.Secret.wipe(&words)
+        #expect(words == [0, 0])
+        var none: [UInt8] = []
+        CPU.Secret.wipe(&none)
+        #expect(none.isEmpty)
+    }
+
+    @Test
+    func `a held value or buffer reads as it was given`() {
+        #expect(CPU.Secret.Held(UInt64.max).value == UInt64.max)
+        #expect(CPU.Secret.Buffer<UInt8>(copying: [1, 2, 3]).elements == [1, 2, 3])
+        #expect(CPU.Secret.Buffer<UInt8>(copying: []).elements.isEmpty)
+    }
+
+    #if canImport(Darwin) || canImport(Glibc)
+        @Test(.timeLimit(.minutes(1)))
+        func `a wipe writes memory that nothing reads again`() async {
+            await #expect(processExitsWith: .failure) {
+                let length = Int(getpagesize())
+                guard let page = unsafe mmap(nil, length, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0),
+                    unsafe page != MAP_FAILED,
+                    unsafe mprotect(page, length, PROT_READ) == 0
+                else { return }
+                var bytes = unsafe MutableRawSpan(_unsafeStart: page, byteCount: 32)
+                CPU.Secret.wipe(&bytes)
+                _ = unsafe munmap(page, length)
+            }
+        }
+    #endif
 }
