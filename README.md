@@ -4,7 +4,7 @@ Use this package when you need the processor itself rather than an abstraction o
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -62,6 +62,8 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `CPU.NUMA.Node.ID` (typealias)
 - `CPU.NUMA.State` (enum)
 - `CPU.Secret` (enum)
+- `CPU.Secret.Buffer` (class)
+- `CPU.Secret.Held` (class)
 - `CPU.Spin` (enum)
 - `CPU.Timestamp` (struct)
 - `CPU.Timestamp.Read` (struct)
