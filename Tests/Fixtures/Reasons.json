@@ -1,112 +1,112 @@
 [
   {
     "place": "Sources/CPU/CPU.Atomic.swift load unseen",
-    "digest": "b18bfd927c09a253",
+    "digest": "3198a0f68e44521c",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift load unseen",
-    "digest": "3cfa00cba206edc9",
+    "digest": "3cdfbbff60140928",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift load unseen",
-    "digest": "eef32edade06642c",
+    "digest": "cf0e8b425ff8977b",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift load unseen",
-    "digest": "6308e04f8afec07f",
+    "digest": "90fe708c313f06a9",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic load of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift store unseen",
-    "digest": "13942d3adbaaf8f1",
+    "digest": "4f9782a118b30992",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift store unseen",
-    "digest": "a463af461a3ce857",
+    "digest": "cc86245de71a061f",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift store unseen",
-    "digest": "a1eb42f401135226",
+    "digest": "30011eb337a9535a",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift store unseen",
-    "digest": "654861bc4c2b7d82",
+    "digest": "26aeec504f18531d",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic store of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "0641adeb6be6a588",
+    "digest": "9e53f28c0f3cd15a",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "494a342a9281482c",
+    "digest": "8b2e842a5fad6d75",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "6686740569bccec0",
+    "digest": "8a237769f5485ea3",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "a39dd9d004debfa7",
+    "digest": "b69c2416bc9adba3",
     "claim": "safe",
     "reason": "`ordering.order` is one of the cases of a closed enum, and the C function does one atomic exchange of this width for each and has no other exit. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "967a5d6fe7a9e301",
+    "digest": "03c4456f83f5eb70",
     "claim": "safe",
     "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "4dd8a1336a32cc9b",
+    "digest": "826eadf76d0b90cb",
     "claim": "safe",
     "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "d2876c41af0e3440",
+    "digest": "3c1c3d177e709a16",
     "claim": "safe",
     "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Atomic.swift exchange unseen",
-    "digest": "643c714d0fe2f95c",
+    "digest": "8b603f6de6291bce",
     "claim": "safe",
     "reason": "`ordering.order` and `strength.strength` are cases of closed enums, and the C function does one atomic compare-exchange for each pair. It writes the value it found to the local `original`. The pointer is the caller's: like `pointee`, the declaration is `@unsafe` and asks for memory that is there.",
     "writer": 9988
@@ -183,14 +183,14 @@
   },
   {
     "place": "Sources/CPU/CPU.Secret.swift mark unseen",
-    "digest": "8c19d3dd709a6abf-30b15619c311c9f9",
+    "digest": "8c19d3dd709a6abf",
     "claim": "safe",
     "reason": "It takes every 64-bit value and gives it back: an assembly statement that emits no instruction on a value in a register.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Secret.swift release unseen",
-    "digest": "7d971753540108f5-30b15619c311c9f9",
+    "digest": "7d971753540108f5",
     "claim": "safe",
     "reason": "It takes every 64-bit value and gives it back: an assembly statement that emits no instruction on a value in a register.",
     "writer": 9988
