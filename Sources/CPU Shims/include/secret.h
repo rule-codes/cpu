@@ -15,9 +15,14 @@
     #define SWIFT_CPU_SECRET_RECORD(kind) "771:\n" SWIFT_CPU_SECRET_SECTION ".quad 771b\n.asciz \"" kind " %0\"\n.popsection"
     #define SWIFT_CPU_SECRET_WORD(kind, word) __asm__ __volatile__(SWIFT_CPU_SECRET_RECORD(kind) : "+r"(word))
     #define SWIFT_CPU_SECRET_BYTES(kind, bytes) __asm__ __volatile__(SWIFT_CPU_SECRET_RECORD(kind) : : "r"(bytes) : "memory")
+    // The length is a second record at the same instruction, so that a reader that knows only the first still takes the mark
+    #define SWIFT_CPU_SECRET_COUNTED(kind, bytes, count) \
+        __asm__ __volatile__(SWIFT_CPU_SECRET_RECORD(kind) "\n" SWIFT_CPU_SECRET_SECTION ".quad 771b\n.asciz \"count %1\"\n.popsection" \
+                             : : "r"(bytes), "r"(count) : "memory")
 #else
     #define SWIFT_CPU_SECRET_WORD(kind, word) (void)(word)
     #define SWIFT_CPU_SECRET_BYTES(kind, bytes) (void)(bytes)
+    #define SWIFT_CPU_SECRET_COUNTED(kind, bytes, count) ((void)(bytes), (void)(count))
 #endif
 
 #if defined(SWIFT_CPU_SECRET_VALGRIND)
@@ -51,7 +56,7 @@ static inline __attribute__((always_inline)) uint64_t swift_cpu_secret_release_w
 
 static inline __attribute__((always_inline)) void swift_cpu_secret_mark_bytes_v2(const void* bytes, uint64_t count) {
     SWIFT_CPU_SECRET_UNDEFINE(bytes, count);
-    SWIFT_CPU_SECRET_BYTES("mark-bytes", bytes);
+    SWIFT_CPU_SECRET_COUNTED("mark-bytes", bytes, count);
 }
 
 static inline __attribute__((always_inline)) void swift_cpu_secret_release_bytes_v2(const void* bytes, uint64_t count) {
