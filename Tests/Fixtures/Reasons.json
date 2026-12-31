@@ -197,14 +197,28 @@
   },
   {
     "place": "Sources/CPU/CPU.Secret.swift mark unseen",
-    "digest": "9080137481ac873b",
+    "digest": "2014ad941f7f4c10",
+    "claim": "safe",
+    "reason": "It takes the address `start` and the size of the value, and reads and writes no byte there: an assembly statement that emits no instruction.",
+    "writer": 12291
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift mark unseen",
+    "digest": "38471c62e71b9c25",
     "claim": "safe",
     "reason": "It takes the address `start` of the span and reads no byte behind it: an assembly statement that emits no instruction.",
     "writer": 9988
   },
   {
     "place": "Sources/CPU/CPU.Secret.swift release unseen",
-    "digest": "7ddbffa6b87ca332",
+    "digest": "dbd41ff128d52ce8",
+    "claim": "safe",
+    "reason": "It takes the address `start` and the size of the value, and reads and writes no byte there: an assembly statement that emits no instruction.",
+    "writer": 12291
+  },
+  {
+    "place": "Sources/CPU/CPU.Secret.swift release unseen",
+    "digest": "a795176990a2fff4",
     "claim": "safe",
     "reason": "It takes the address `start` of the span and reads no byte behind it: an assembly statement that emits no instruction.",
     "writer": 9988

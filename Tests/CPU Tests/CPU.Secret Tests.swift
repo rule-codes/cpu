@@ -29,6 +29,14 @@ extension `CPU.Secret Tests`.Unit {
         #expect(key == [1, 2, 3])
     }
 
+    @Test
+    func `marking or releasing a value in place leaves it as it is`() {
+        var key: InlineArray<32, UInt8> = InlineArray { UInt8($0) }
+        CPU.Secret.mark(&key)
+        CPU.Secret.release(&key)
+        for index in key.indices { #expect(key[index] == UInt8(index)) }
+    }
+
     @Test(arguments: [0, 1, UInt128(1) << 64, UInt128(1) << 127, UInt128.max])
     func `marking or releasing a word wider than a register keeps its high half`(word: UInt128) {
         #expect(CPU.Secret.mark(word) == word)

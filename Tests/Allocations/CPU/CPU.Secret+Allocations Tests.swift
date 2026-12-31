@@ -15,5 +15,16 @@
                 CPU.Secret.release(key.span.bytes)
             }
         }
+
+        @Test
+        func `CPU.Secret on a value allocates nothing`() {
+            var key: UInt64 = 1
+            Self.record("CPU.Secret.mark(_: inout Value)", expected: 0) {
+                CPU.Secret.mark(&key)
+            }
+            Self.record("CPU.Secret.release(_: inout Value)", expected: 0) {
+                CPU.Secret.release(&key)
+            }
+        }
     }
 #endif

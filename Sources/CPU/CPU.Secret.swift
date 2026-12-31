@@ -29,9 +29,25 @@ extension CPU.Secret {
 
     @inlinable
     @inline(always)
+    public static func mark<Value: BitwiseCopyable>(_ value: inout Value) {
+        withUnsafeMutableBytes(of: &value) { buffer in
+            if let start = buffer.baseAddress { unsafe swift_cpu_secret_mark_bytes_v2(start, UInt64(buffer.count)) }
+        }
+    }
+
+    @inlinable
+    @inline(always)
+    public static func release<Value: BitwiseCopyable>(_ value: inout Value) {
+        withUnsafeMutableBytes(of: &value) { buffer in
+            if let start = buffer.baseAddress { unsafe swift_cpu_secret_release_bytes_v2(start, UInt64(buffer.count)) }
+        }
+    }
+
+    @inlinable
+    @inline(always)
     public static func mark(_ bytes: RawSpan) {
         bytes.withUnsafeBytes { buffer in
-            if let start = buffer.baseAddress { unsafe swift_cpu_secret_mark_bytes_v1(start) }
+            if let start = buffer.baseAddress { unsafe swift_cpu_secret_mark_bytes_v2(start, UInt64(buffer.count)) }
         }
     }
 
@@ -39,7 +55,7 @@ extension CPU.Secret {
     @inline(always)
     public static func release(_ bytes: RawSpan) {
         bytes.withUnsafeBytes { buffer in
-            if let start = buffer.baseAddress { unsafe swift_cpu_secret_release_bytes_v1(start) }
+            if let start = buffer.baseAddress { unsafe swift_cpu_secret_release_bytes_v2(start, UInt64(buffer.count)) }
         }
     }
 }
