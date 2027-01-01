@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import CPU
@@ -41,7 +42,7 @@ struct `CPU.Timestamp Tests` {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `read from concurrent tasks`() async {
         let taskCount = 4
         let iterations = 100

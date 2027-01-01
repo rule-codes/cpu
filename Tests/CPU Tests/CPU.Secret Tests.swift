@@ -1,4 +1,5 @@
 import CPU
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 #if canImport(Darwin)
@@ -75,7 +76,7 @@ extension `CPU.Secret Tests`.Unit {
     }
 
     #if canImport(Darwin) || canImport(Glibc)
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a wipe writes memory that nothing reads again`() async {
             await #expect(processExitsWith: .failure) {
                 let length = Int(getpagesize())

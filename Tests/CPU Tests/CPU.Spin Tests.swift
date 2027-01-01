@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import CPU
@@ -22,7 +23,7 @@ struct `CPU.Spin Tests` {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `hint from concurrent tasks`() async {
 
         let iterations = 100

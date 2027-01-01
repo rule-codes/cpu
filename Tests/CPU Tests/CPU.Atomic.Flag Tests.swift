@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import CPU
@@ -25,7 +26,7 @@ extension `CPU.Atomic.Flag Tests`.Test.Unit {
         #expect(flag.isSet == true)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `concurrent set and isSet on a shared instance never trap under exclusivity enforcement`()
         async
     {

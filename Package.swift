@@ -18,6 +18,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
 
     ],
     targets: [
@@ -39,7 +40,8 @@ let package = Package(
         .testTarget(
             name: "CPU Tests",
             dependencies: [
-                .target(name: "CPU")
+                .target(name: "CPU"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/CPU Tests"
         ),

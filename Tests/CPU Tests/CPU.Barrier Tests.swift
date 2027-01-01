@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import CPU
@@ -100,7 +101,7 @@ extension `CPU.Barrier Tests` {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `after a full barrier on both sides, one of two threads sees the store of the other`() async {
         let count: UInt64 = 50_000
         var missed = 0
@@ -122,7 +123,7 @@ extension `CPU.Barrier Tests` {
         #expect(missed == 0)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a value stored before a store barrier is seen after a load barrier`() async {
         let shared = Shared()
         let count: UInt64 = 200_000
