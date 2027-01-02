@@ -75,6 +75,61 @@ extension `CPU.Secret Tests`.Unit {
         #expect(CPU.Secret.Buffer<UInt8>(copying: []).elements.isEmpty)
     }
 
+    #if canImport(Glibc)
+        @Test
+        func `a wipe of the stack leaves nothing of an earlier call`() {
+            #expect(Self.words(after: { Self.fill() }) >= 1024)
+            #expect(
+                Self.words(after: {
+                    Self.fill()
+                    CPU.Secret.wipe(stack: 1 << 16)
+                }) == 0
+            )
+        }
+
+        static let pattern: UInt64 = 0x5ec2_e75e_c2e7_5ec2
+
+        @inline(never)
+        static func fill() {
+            var words = InlineArray<4096, UInt64>(repeating: pattern)
+            CPU.Secret.mark(&words)
+        }
+
+        static func words(after work: @escaping () -> Void) -> Int {
+            let size = 1 << 20
+            let stack = UnsafeMutableRawBufferPointer.allocate(byteCount: size, alignment: 1 << 14)
+            defer { unsafe stack.deallocate() }
+            unsafe stack.initializeMemory(as: UInt8.self, repeating: 0)
+            let attributes = UnsafeMutablePointer<pthread_attr_t>.allocate(capacity: 1)
+            unsafe pthread_attr_init(attributes)
+            defer {
+                unsafe pthread_attr_destroy(attributes)
+                unsafe attributes.deallocate()
+            }
+            guard unsafe pthread_attr_setstack(attributes, stack.baseAddress!, size) == 0 else { return -1 }
+            var thread = pthread_t()
+            let held = unsafe Unmanaged.passRetained(Work(run: work))
+            let created = unsafe pthread_create(
+                &thread,
+                attributes,
+                { argument in
+                    unsafe Unmanaged<Work>.fromOpaque(argument!).takeRetainedValue().run()
+                    return nil
+                },
+                held.toOpaque()
+            )
+            guard created == 0 else { return -1 }
+            pthread_join(thread, nil)
+            return unsafe stack.bindMemory(to: UInt64.self).count { word in word == pattern }
+        }
+
+        final class Work {
+            let run: () -> Void
+
+            init(run: @escaping () -> Void) { self.run = run }
+        }
+    #endif
+
     #if canImport(Darwin) || canImport(Glibc)
         @Test(.hang)
         func `a wipe writes memory that nothing reads again`() async {

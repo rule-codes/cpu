@@ -27,6 +27,18 @@ void swift_cpu_secret_wipe_v1(void* bytes, unsigned long long count) {
     swift_cpu_barrier_compiler_v1();
 }
 
+#if defined(__clang__) && (SWIFT_CPU_X86 || SWIFT_CPU_ARM64)
+__attribute__((zero_call_used_regs("all")))
+#endif
+__attribute__((noinline)) void swift_cpu_secret_wipe_stack_v1(unsigned long long count) {
+    unsigned long long words = count / 8 + 1;
+    volatile unsigned long long frame[words];
+    for (unsigned long long index = 0; index < words; index++) {
+        frame[index] = 0;
+    }
+    swift_cpu_barrier_compiler_v1();
+}
+
 unsigned long long swift_cpu_timestamp_read_v1(void) {
 #if SWIFT_CPU_X86
     #if defined(SWIFT_CPU_MSVC)

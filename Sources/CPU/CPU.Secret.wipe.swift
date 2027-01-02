@@ -18,6 +18,12 @@ extension CPU.Secret {
     }
 
     @inlinable
+    @inline(always)
+    public static func wipe(stack count: Int) {
+        swift_cpu_secret_wipe_stack_v1(UInt64(count))
+    }
+
+    @inlinable
     static func zero(_ buffer: UnsafeMutableRawBufferPointer) {
         if let start = buffer.baseAddress {
             unsafe swift_cpu_secret_wipe_v1(start, UInt64(buffer.count))
