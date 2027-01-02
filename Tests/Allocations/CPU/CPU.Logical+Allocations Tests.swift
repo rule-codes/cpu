@@ -9,9 +9,9 @@
 
         @Test
         func `Int conversions of CPU counts and identifiers allocate nothing`() {
-            let logical = CPU.Logical.Count(_unchecked: Cardinal(4 as UInt))
-            let core = CPU.Core.Count(_unchecked: Cardinal(2 as UInt))
-            let id = CPU.Logical.ID(_unchecked: Ordinal(3 as UInt))
+            let logical = CPU.Logical.Count(_unchecked: Cardinal(4))
+            let core = CPU.Core.Count(_unchecked: Cardinal(2))
+            let id = CPU.Logical.ID(_unchecked: Ordinal(3))
             Self.record("Swift.Int.init(_: CPU.Logical.Count)", expected: 0) {
                 Benchmark.consume(Int(logical))
             }
